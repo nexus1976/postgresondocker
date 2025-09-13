@@ -1,0 +1,20 @@
+version: '3.9'
+
+services:
+  dev-db2:
+    image: dev-db2
+    container_name: dev-db2
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_USER=dbuser
+      - POSTGRES_PASSWORD=dbpassword
+      - POSTGRES_DB=dev-db2
+    volumes:
+      - "dev-db2-data:/var/lib/postgresql/data"
+
+volumes:
+  dev-db2-data:
